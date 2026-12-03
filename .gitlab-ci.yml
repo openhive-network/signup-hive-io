@@ -1,3 +1,8 @@
+# Runner trust (incident 2026-11-26): protected refs get RUNNER_TRUST=trusted from the
+# protected instance variable; everything else falls back to untrusted.
+variables:
+  RUNNER_TRUST: "untrusted"
+
 stages:
   - deploy_staging
   - deploy_master
@@ -9,6 +14,7 @@ cache:
 deploy_staging:
   stage: deploy_staging
   image: python:3.5
+  tags: [public-runner-docker, $RUNNER_TRUST]
   script:
     - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
     - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
@@ -27,6 +33,7 @@ deploy_staging:
 deploy_master:
   stage: deploy_master
   image: python:3.5
+  tags: [public-runner-docker, $RUNNER_TRUST]
   script:
     - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
     - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
